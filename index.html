@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Pascual | Desarrollador Web</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --glass-color: rgba(255, 255, 255, 0.05);
+            --accent-1: #00f2ff;
+            --accent-2: #7000ff;
+            --accent-3: #ff00c8;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* FONDO GEOMÉTRICO ANIMADO */
+        .animated-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; filter: blur(20px); opacity: 0.8;
+        }
+
+        .shape {
+            position: absolute;
+            animation: moveShapes 25s infinite linear alternate, colorChange 12s infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% { background-color: var(--accent-1); box-shadow: 0 0 40px var(--accent-1); }
+            50% { background-color: var(--accent-2); box-shadow: 0 0 40px var(--accent-2); }
+            100% { background-color: var(--accent-3); box-shadow: 0 0 40px var(--accent-3); }
+        }
+
+        @keyframes moveShapes {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50vw, 50vh) rotate(360deg); }
+        }
+
+        .square { width: 150px; height: 150px; border-radius: 20px; }
+        .circle { width: 200px; height: 200px; border-radius: 50%; }
+        .triangle {
+            width: 0; height: 0; 
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent; 
+            border-bottom: 180px solid white;
+            background: none !important;
+        }
+
+        /* CONTENIDO */
+        .content {
+            width: 100%;
+            max-width: 800px;
+            padding: 60px 20px 200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-card {
+            background: var(--glass-color);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 40px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 15px; font-weight: 900; }
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p { font-size: 1.25rem; line-height: 1.8; opacity: 0.9; }
+
+        /* PÍLDORA CORREGIDA (SOLO INICIO Y ACERCA) */
+        .pill-nav {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(25px) saturate(150%);
+            -webkit-backdrop-filter: blur(25px) saturate(150%);
+            border-radius: 100px;
+            padding: 20px 80px;
+            display: flex;
+            gap: 80px;
+            z-index: 9999;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--accent-1); text-shadow: 0 0 10px var(--accent-1); }
+
+        @media (max-width: 600px) {
+            .pill-nav { width: 90%; padding: 20px; gap: 40px; justify-content: center; }
+            .nav-link { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-background">
+        <div class="shape square" style="top:5%; left:10%;"></div>
+        <div class="shape circle" style="top:40%; right:5%;"></div>
+        <div class="shape triangle" style="bottom:10%; left:20%;"></div>
+    </div>
+
+    <main class="content">
+        <div class="glass-card">
+            <h1>Hola, soy <br><span class="gradient-text">David Pascual</span></h1>
+            <p>Desarrollador enfocado en soluciones prácticas. Estructura y diseño profesional con HTML, CSS y JavaScript.</p>
+        </div>
+
+        <div class="glass-card">
+            <h2>Trabajo & Entrega</h2>
+            <p>Entrega de código completo en un plazo de <span style="color:var(--accent-1)">5 a 7 días</span>. Atención personalizada en horario tarde-noche.</p>
+        </div>
+    </main>
+
+    <nav class="pill-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="about.html" class="nav-link">Acerca</a>
+    </nav>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Pascual | Acerca de mí</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --glass-color: rgba(255, 255, 255, 0.05);
+            --accent-1: #00f2ff;
+            --accent-2: #7000ff;
+            --accent-3: #ff00c8;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* FONDO GEOMÉTRICO ANIMADO */
+        .animated-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; filter: blur(20px); opacity: 0.8;
+        }
+
+        .shape {
+            position: absolute;
+            animation: moveShapes 25s infinite linear alternate, colorChange 12s infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% { background-color: var(--accent-1); box-shadow: 0 0 40px var(--accent-1); }
+            50% { background-color: var(--accent-2); box-shadow: 0 0 40px var(--accent-2); }
+            100% { background-color: var(--accent-3); box-shadow: 0 0 40px var(--accent-3); }
+        }
+
+        @keyframes moveShapes {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30vw, 40vh) rotate(-360deg); }
+        }
+
+        .circle { width: 250px; height: 250px; border-radius: 50%; }
+        .square { width: 180px; height: 180px; border-radius: 30px; }
+
+        /* CONTENIDO */
+        .content {
+            width: 100%;
+            max-width: 800px;
+            padding: 60px 20px 200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-card {
+            background: var(--glass-color);
+            backdrop-filter: blur(45px) saturate(180%);
+            -webkit-backdrop-filter: blur(45px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 40px;
+            padding: 45px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 20px; color: var(--accent-1); font-weight: 900; }
+        h2 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent-3); }
+        p { line-height: 1.8; margin-bottom: 25px; font-size: 1.2rem; opacity: 0.95; }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-weight: 700;
+        }
+
+        /* PÍLDORA CORREGIDA */
+        .pill-nav {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            border-radius: 100px;
+            padding: 20px 80px;
+            display: flex;
+            gap: 80px;
+            z-index: 9999;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--accent-1); }
+
+        @media (max-width: 600px) {
+            .pill-nav { width: 90%; padding: 20px; gap: 40px; justify-content: center; bottom: 30px; }
+            .nav-link { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-background">
+        <div class="shape circle" style="top:20%; left:60%;"></div>
+        <div class="shape square" style="bottom:15%; left:10%;"></div>
+    </div>
+
+    <main class="content">
+        <div class="glass-card">
+            <h1>Sobre mí</h1>
+            <p>Soy un desarrollador enfocado en construir sitios web prácticos y visualmente impactantes. Mi especialidad es crear estructuras sólidas y diseños modernos que ofrezcan una experiencia de usuario fluida.</p>
+            <p>Cada proyecto que entrego está pensado para ser funcional desde el primer segundo, utilizando las mejores prácticas en HTML, CSS y JavaScript.</p>
+        </div>
+
+        <div class="glass-card">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">HTML5</div>
+                <div class="skill-tag">CSS3</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Web Design</div>
+                <div class="skill-tag">Performance</div>
+                <div class="skill-tag">Clean Code</div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="pill-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="about.html" class="nav-link" style="color:var(--accent-1)">Acerca</a>
+    </nav>
+
+</body>
+</html>
